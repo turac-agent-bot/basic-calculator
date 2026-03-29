@@ -1,0 +1,250 @@
+/* ── Reset & Base ───────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #1c1c1e;
+  --bg-secondary: #2c2c2e;
+  --bg-display: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1a6;
+  --btn-number: #333336;
+  --btn-number-hover: #444448;
+  --btn-func: #636366;
+  --btn-func-hover: #747478;
+  --btn-operator: #ff9f0a;
+  --btn-operator-hover: #ffb340;
+  --btn-operator-active: #ffffff;
+  --btn-equals: #ff9f0a;
+  --radius: 50%;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Helvetica Neue", Arial, sans-serif;
+  background: transparent;
+  color: var(--text-primary);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Calculator Container ──────────────────────────────────────────────── */
+
+.calculator {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ── Title Bar ─────────────────────────────────────────────────────────── */
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  -webkit-app-region: drag;
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.window-controls button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.window-controls button:hover {
+  opacity: 0.8;
+}
+
+.btn-close {
+  background: #ff5f57;
+}
+.btn-minimize {
+  background: #febc2e;
+}
+.btn-maximize {
+  background: #28c840;
+  opacity: 0.4;
+  cursor: default !important;
+}
+
+.title-text {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-right: 52px; /* offset for traffic lights */
+}
+
+/* ── Display ───────────────────────────────────────────────────────────── */
+
+.display {
+  padding: 0 24px 16px;
+  background: var(--bg-primary);
+  text-align: right;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.expression {
+  font-size: 18px;
+  color: var(--text-secondary);
+  min-height: 24px;
+  line-height: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.result {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: font-size 0.15s ease;
+}
+
+.result.shrink {
+  font-size: 36px;
+}
+
+/* ── Keypad ─────────────────────────────────────────────────────────────── */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 12px 16px 24px;
+  flex: 1;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 24px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+  aspect-ratio: 1;
+  -webkit-app-region: no-drag;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Number buttons */
+.btn.number {
+  background: var(--btn-number);
+  color: var(--text-primary);
+}
+
+.btn.number:hover {
+  background: var(--btn-number-hover);
+}
+
+/* Wide zero button */
+.btn.wide {
+  grid-column: span 2;
+  border-radius: 40px;
+  aspect-ratio: auto;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* Function buttons (AC, +/-, %) */
+.btn.func {
+  background: var(--btn-func);
+  color: var(--bg-primary);
+  font-weight: 500;
+}
+
+.btn.func:hover {
+  background: var(--btn-func-hover);
+}
+
+/* Operator buttons */
+.btn.operator {
+  background: var(--btn-operator);
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.btn.operator:hover {
+  background: var(--btn-operator-hover);
+}
+
+.btn.operator.active {
+  background: var(--btn-operator-active);
+  color: var(--btn-operator);
+}
+
+/* Equals button */
+.btn.equals {
+  background: var(--btn-operator);
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.btn.equals:hover {
+  background: var(--btn-operator-hover);
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.result.flash {
+  animation: flash 0.15s ease;
+}
+
+/* ── Error State ───────────────────────────────────────────────────────── */
+
+.result.error {
+  color: #ff453a;
+  font-size: 28px;
+}
